@@ -7,7 +7,7 @@ The portfolio also includes a secure Admin Dashboard that allows portfolio conte
 ## Live Links
 
 - [Portfolio website](https://sujithreddyportfolio.vercel.app/)
-- [Admin login](https://sujithreddyportfolio.vercel.app/#/admin/login)
+
 
 
 ---
