@@ -17,7 +17,7 @@ function Navbar() {
 
     if (section) {
       section.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start",
       });
     }
@@ -97,6 +97,7 @@ function Navbar() {
         <button
           type="button"
           className="menu-button"
+          aria-expanded={menuOpen}
           onClick={() =>
             setMenuOpen((previous) => !previous)
           }

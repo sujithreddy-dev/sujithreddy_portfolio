@@ -1,0 +1,25 @@
+﻿// Merge this block inside match /databases/{database}/documents in the existing rules.
+match /contactMessages/{messageId} {
+  allow create: if request.resource.data.keys().hasOnly([
+      'name', 'email', 'mobile', 'subject', 'message', 'createdAt'
+    ])
+    && request.resource.data.name is string
+    && request.resource.data.name.size() > 0
+    && request.resource.data.name.size() <= 120
+    && request.resource.data.email is string
+    && request.resource.data.email.size() <= 254
+    && request.resource.data.email.matches('^[^@ ]+@[^@ ]+$')
+    && request.resource.data.mobile is string
+    && request.resource.data.mobile.matches('^[+]?[0-9 ()-]{7,24}$')
+    && request.resource.data.mobile.matches('.*[0-9].*')
+    && request.resource.data.subject is string
+    && request.resource.data.subject.size() > 0
+    && request.resource.data.subject.size() <= 200
+    && request.resource.data.message is string
+    && request.resource.data.message.size() > 0
+    && request.resource.data.message.size() <= 5000
+    && request.resource.data.createdAt == request.time;
+
+  allow read, delete: if request.auth != null
+    && request.auth.uid == 'dDB3KibEugP6UzuwbcxAXyYeyQ33';
+}

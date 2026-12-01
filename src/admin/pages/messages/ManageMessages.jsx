@@ -1,8 +1,13 @@
+import { useEffect, useState } from "react";
 import {
   FiMail,
+  FiMessageSquare,
+  FiPhone,
+  FiUser,
   FiTrash2,
 } from "react-icons/fi";
 
+import { deleteContactMessage, subscribeToContactMessages } from "../../../firebase/messageService";
 import usePortfolio from "../../../hooks/usePortfolio";
 
 function ManageMessages() {
@@ -11,18 +16,34 @@ function ManageMessages() {
     setMessages,
   } = usePortfolio();
 
-  const messages =
-    portfolioData?.messages || [];
+  const [inbox, setInbox] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const legacyMessages = portfolioData?.messages || [];
+  const messages = [...inbox, ...legacyMessages];
 
-  const deleteMessage = (id) => {
-    const updatedMessages =
-      messages.filter(
-        (message) =>
-          message.id !== id
-      );
+  useEffect(() => subscribeToContactMessages(
+    (items) => {
+      setInbox(items);
+      setLoading(false);
+    },
+    () => {
+      setError("Could not load new messages.");
+      setLoading(false);
+    }
+  ), []);
 
-    setMessages(updatedMessages);
-  };
+  async function deleteMessage(message) {
+    try {
+      if (legacyMessages.includes(message)) {
+        await setMessages(legacyMessages.filter((item) => item.id !== message.id));
+      } else {
+        await deleteContactMessage(message.id);
+      }
+    } catch {
+      setError("Could not delete the message.");
+    }
+  }
 
   return (
     <section>
@@ -35,7 +56,10 @@ function ManageMessages() {
         </p>
       </div>
 
-      {messages.length === 0 ? (
+      {error && <p role="alert">{error}</p>}
+      {loading && <p role="status">Loading messages?</p>}
+
+      {messages.length === 0 && !loading && !error ? (
         <div className="admin-empty-state">
           <FiMail className="admin-empty-icon" />
 
@@ -53,39 +77,49 @@ function ManageMessages() {
               className="admin-message-card"
               key={message.id}
             >
-              <div className="admin-message-header">
-                <div>
-                  <h3>{message.name}</h3>
-
-                  <p>{message.email}</p>
-
-                  {message.date && (
-                    <span>
-                      {message.date}
-                    </span>
-                  )}
+              <header className="admin-message-header">
+                <div className="admin-message-sender">
+                  <span className="admin-message-icon"><FiUser aria-hidden="true" /></span>
+                  <div>
+                    <h3>{message.name}</h3>
+                    {message.date && <p>{message.date}</p>}
+                  </div>
                 </div>
-
                 <button
                   type="button"
                   className="admin-delete-button"
-                  onClick={() =>
-                    deleteMessage(
-                      message.id
-                    )
-                  }
+                  aria-label={`Delete message from ${message.name}`}
+                  title="Delete message"
+                  onClick={() => deleteMessage(message)}
                 >
-                  <FiTrash2 />
+                  <FiTrash2 aria-hidden="true" />
                 </button>
+              </header>
+
+              {(message.mobile || message.email) && (
+                <div className="admin-message-actions">
+                  {message.mobile && (
+                    <a className="admin-message-action" href={`tel:${message.mobile.replace(/[^+\d]/g, "")}`}>
+                      <span className="admin-message-icon"><FiPhone aria-hidden="true" /></span>
+                      <span><strong>Call</strong><span>{message.mobile}</span></span>
+                    </a>
+                  )}
+                  {message.email && (
+                    <a className="admin-message-action" href={`mailto:${encodeURIComponent(message.email).replace(/%40/g, "@")}`}>
+                      <span className="admin-message-icon"><FiMail aria-hidden="true" /></span>
+                      <span><strong>Email</strong><span>{message.email}</span></span>
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <div className="admin-message-body">
+                <div className="admin-message-body-header">
+                  <FiMessageSquare aria-hidden="true" />
+                  <h4>{message.subject || "Message"}</h4>
+                </div>
+                <p>{message.message}</p>
               </div>
-
-              <h4>
-                {message.subject}
-              </h4>
-
-              <p>
-                {message.message}
-              </p>
             </article>
           ))}
         </div>

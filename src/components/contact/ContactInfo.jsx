@@ -7,11 +7,14 @@ import {
 } from "react-icons/fi";
 
 import usePortfolio from "../../hooks/usePortfolio";
+import { initialPortfolioData } from "../../data/initialData";
 
 function ContactInfo() {
   const { portfolioData } = usePortfolio();
 
   const profile = portfolioData?.profile || {};
+
+  const phone = profile.phone?.trim() || initialPortfolioData.profile.phone;
 
   const items = [
     {
@@ -24,11 +27,9 @@ function ContactInfo() {
     },
     {
       icon: <FiPhone />,
-      label: "Phone",
-      value: profile.phone || "Not added",
-      link: profile.phone
-        ? `tel:${profile.phone.replace(/\s/g, "")}`
-        : null,
+      label: "Mobile",
+      value: phone,
+      link: `tel:${phone.replace(/[^+\d]/g, "")}`,
     },
     {
       icon: <FiMapPin />,

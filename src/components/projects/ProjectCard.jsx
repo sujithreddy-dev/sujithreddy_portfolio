@@ -1,11 +1,32 @@
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+
 import {
   FiGithub,
   FiExternalLink,
 } from "react-icons/fi";
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index }) {
+  const reducedMotion = useReducedMotion();
+  const [failedScreenshot, setFailedScreenshot] = useState(null);
   return (
-    <article className="project-card">
+    <motion.article
+      className="project-card"
+      initial={reducedMotion ? false : { opacity: 0.6, scale: 0.97 }}
+      whileInView={reducedMotion ? undefined : { opacity: 1, scale: 1 }}
+      transition={{ duration: 0.38, delay: (index % 3) * 0.08 }}
+      viewport={{ once: true, amount: 0.15 }}
+    >
+
+      {project.screenshot && project.screenshot !== failedScreenshot && (
+        <img
+          className="project-screenshot"
+          src={project.screenshot}
+          alt={`${project.title} preview`}
+          loading="lazy"
+          onError={() => setFailedScreenshot(project.screenshot)}
+        />
+      )}
 
       {project.featured && (
         <span className="featured-badge">
@@ -40,7 +61,7 @@ function ProjectCard({ project }) {
               className="project-code-btn"
             >
               <FiGithub />
-              Code
+              GitHub
             </a>
           )}
 
@@ -52,14 +73,14 @@ function ProjectCard({ project }) {
               className="project-demo-btn"
             >
               <FiExternalLink />
-              Demo
+              Live Demo
             </a>
           )}
 
         </div>
       )}
 
-    </article>
+    </motion.article>
   );
 }
 

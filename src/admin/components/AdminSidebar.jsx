@@ -76,6 +76,11 @@ const menuItems = [
     icon: <FiLink />,
   },
   {
+    name: "Custom Sections",
+    path: "/admin/sections",
+    icon: <FiFileText />,
+  },
+  {
     name: "Messages",
     path: "/admin/messages",
     icon: <FiMail />,

@@ -2,6 +2,7 @@ export const initialPortfolioData = {
   profile: {
     name: "Pathuri Sujith Reddy",
     shortName: "Sujith",
+    openToInternships: false,
     title: "Computer Science Student",
     role: "Full Stack Web Developer",
 

@@ -2,17 +2,21 @@ import { useState } from "react";
 import usePortfolio from "../../../hooks/usePortfolio";
 
 function ManageProfile() {
-  const {
-    portfolioData,
-    updateProfile,
-  } = usePortfolio();
+  const { portfolioData, updateProfile, loading } = usePortfolio();
 
-  const [form, setForm] = useState(
-    portfolioData.profile
-  );
+  if (loading) return <p role="status">Loading profile...</p>;
+
+  return <ProfileForm profile={portfolioData.profile} updateProfile={updateProfile} />;
+}
+
+function ProfileForm({ profile, updateProfile }) {
+  const [form, setForm] = useState(profile);
 
   const [message, setMessage] =
     useState("");
+
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (event) => {
     const {
@@ -26,14 +30,20 @@ function ManageProfile() {
     }));
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setSaving(true);
+    setMessage("");
+    setError("");
 
-    updateProfile(form);
-
-    setMessage(
-      "Profile updated successfully."
-    );
+    try {
+      await updateProfile(form);
+      setMessage("Profile updated successfully.");
+    } catch {
+      setError("Could not save the profile. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -55,12 +65,41 @@ function ManageProfile() {
       >
 
         {message && (
-          <div className="admin-success">
+          <div className="admin-success" role="status">
             {message}
           </div>
         )}
 
+        {error && <p role="alert">{error}</p>}
+
         <div className="admin-form-grid">
+          <label className="admin-checkbox admin-full-field">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={form.openToInternships === true}
+              onChange={(event) => {
+                const checked = event.target.checked;
+                setForm((previous) => ({ ...previous, openToInternships: checked }));
+              }}
+            />
+            <span>
+              Show internship availability
+              <small className="admin-availability-help">
+                Displays "Open to internships" above your name after you save.
+              </small>
+            </span>
+          </label>
+
+          <div className="admin-form-group admin-full-field">
+            <label htmlFor="hero-portrait-url">Hero portrait URL</label>
+            <input
+              id="hero-portrait-url"
+              name="profileImage"
+              value={form.profileImage || ""}
+              onChange={handleChange}
+            />
+          </div>
 
           <div className="admin-form-group">
             <label>Full Name</label>
@@ -168,8 +207,9 @@ function ManageProfile() {
         <button
           type="submit"
           className="admin-button"
+          disabled={saving}
         >
-          Save Profile
+          {saving ? "Saving..." : "Save Profile"}
         </button>
 
       </form>

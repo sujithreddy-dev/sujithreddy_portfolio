@@ -9,6 +9,7 @@ import {
   getDoc,
   onSnapshot,
   setDoc,
+  updateDoc,
 } from "firebase/firestore";
 
 import { db } from "../firebase/firebase";
@@ -32,6 +33,7 @@ const PORTFOLIO_DOCUMENT =
 function createDefaultData() {
   return {
     ...initialPortfolioData,
+    customSections: [],
 
     profile: {
       ...(initialPortfolioData.profile || {}),
@@ -64,6 +66,12 @@ function createDefaultData() {
  * breaking the portfolio.
  */
 function mergePortfolioData(data = {}) {
+  const legacyPortrait = `${import.meta.env.BASE_URL}images/profile/sujith-hero.png`;
+  const storedPortrait = data.profile?.profileImage;
+  const profileImage = storedPortrait && storedPortrait !== legacyPortrait
+    ? storedPortrait
+    : initialPortfolioData.profile.profileImage;
+
   return {
     ...createDefaultData(),
     ...data,
@@ -71,7 +79,10 @@ function mergePortfolioData(data = {}) {
     profile: {
       ...(initialPortfolioData.profile || {}),
       ...(data.profile || {}),
+      profileImage,
     },
+
+    customSections: Array.isArray(data.customSections) ? data.customSections : [],
 
     projects:
       data.projects ??
@@ -394,6 +405,11 @@ function PortfolioProvider({
   /*
    * Update Messages
    */
+  const setCustomSections = async (customSections) => {
+    await updateDoc(portfolioRef, { customSections });
+    setPortfolioData((previous) => ({ ...previous, customSections }));
+  };
+
   const setMessages =
     async (messages) => {
       await savePortfolio({
@@ -432,6 +448,7 @@ function PortfolioProvider({
         setCertifications,
 
         setMessages,
+        setCustomSections,
 
         resetPortfolio,
       }}

@@ -22,6 +22,7 @@ import ManageCertifications from "../admin/pages/certifications/ManageCertificat
 import ManageResume from "../admin/pages/resume/ManageResume";
 import ManageContact from "../admin/pages/contact/ManageContact";
 import ManageSocialLinks from "../admin/pages/social/ManageSocialLinks";
+import ManageSections from "../admin/pages/sections/ManageSections";
 import ManageMessages from "../admin/pages/messages/ManageMessages";
 
 function AppRoutes() {
@@ -102,6 +103,11 @@ function AppRoutes() {
           element={
             <ManageSocialLinks />
           }
+        />
+
+        <Route
+          path="sections"
+          element={<ManageSections />}
         />
 
         <Route

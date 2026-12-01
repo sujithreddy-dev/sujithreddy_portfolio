@@ -6,6 +6,7 @@ import {
 } from "react-icons/fi";
 
 import usePortfolio from "../../hooks/usePortfolio";
+import { initialPortfolioData } from "../../data/initialData";
 
 function About() {
   const { portfolioData } = usePortfolio();
@@ -30,12 +31,13 @@ function About() {
         <div className="about-layout">
 
           <div className="about-image-wrapper">
-  <img
-    src="https://vtu26220-boop.github.io/Pathuri_Sujith_Reddy_portfolio/images/profile/sujith-profile.png"
-    alt="Pathuri Sujith Reddy"
-    className="about-image"
-  />
-</div>
+            <img
+              src={initialPortfolioData.profile.profileImage}
+              alt={profile.name || initialPortfolioData.profile.name}
+              className="about-image"
+              loading="lazy"
+            />
+          </div>
 
           <div className="about-content">
 

@@ -6,6 +6,7 @@ const emptyProject = {
   technologies: "",
   github: "",
   demo: "",
+  screenshot: "",
   featured: true,
 };
 
@@ -128,6 +129,18 @@ function ProjectForm({
             type="url"
             name="demo"
             value={form.demo}
+            onChange={handleChange}
+            placeholder="https://..."
+          />
+        </div>
+
+        <div className="admin-form-group admin-full-field">
+          <label htmlFor="project-screenshot">Screenshot URL</label>
+          <input
+            id="project-screenshot"
+            type="url"
+            name="screenshot"
+            value={form.screenshot || ""}
             onChange={handleChange}
             placeholder="https://..."
           />

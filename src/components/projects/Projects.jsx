@@ -36,6 +36,7 @@ function Projects() {
               <ProjectCard
                 key={project.id || index}
                 project={project}
+                index={index}
               />
             ))
           ) : (
