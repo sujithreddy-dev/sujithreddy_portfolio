@@ -4,6 +4,12 @@ A modern, responsive, and dynamic personal portfolio website developed to showca
 
 The portfolio also includes a secure Admin Dashboard that allows portfolio content to be managed dynamically using Firebase.
 
+## Live Links
+
+- [Portfolio website](https://sujithreddyportfolio.vercel.app/)
+- [Admin login](https://sujithreddyportfolio.vercel.app/#/admin/login)
+
+
 ---
 
 ## About Me
@@ -152,13 +158,6 @@ sujith-portfolio/
 ├── vite.config.js
 └── README.md
 
-## 🌐 Live Demo
-
-🚀 **Portfolio Website:**  
-Add your deployed portfolio URL here after deployment.
-
----
-
 ## 👨‍💻 Author
 
 ### Pathuri Sujith Reddy
@@ -177,8 +176,7 @@ Computer Science Engineering student and Full Stack Web Developer passionate abo
 
 ## 📂 Project Links
 
-- **GitHub Repository:** https://github.com/vtu26220-boop/Pathuri_Sujith_Reddy_portfolio
-- **Live Demo:** Add your deployed portfolio URL here
+- **GitHub Repository:** https://github.com/sujithreddy-dev/sujithreddy_portfolio
 
 ---
 
